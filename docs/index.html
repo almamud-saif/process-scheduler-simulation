@@ -216,7 +216,7 @@
   <dialog id="guideDialog" class="guide-dialog">
     <div class="guide-head">
       <h2>How to use this app</h2>
-      <button id="guideCloseBtn" class="btn btn-small" type="button">Close</button>
+      <form method="dialog"><button id="guideCloseBtn" class="btn btn-small" type="submit">Close</button></form>
     </div>
     <p class="hint">Follow these 5 easy steps. Nothing runs until you press the Run button.</p>
     <ol class="guide-steps">
@@ -236,6 +236,7 @@
     </ol>
     <img class="guide-shot" src="screenshots/app.png" alt="Screenshot of the Process Scheduler Simulation app">
     <p class="hint">Developed by Md. Al Mamud</p>
+    <form method="dialog"><button class="btn btn-primary" type="submit">Close guide</button></form>
   </dialog>
 </body>
 </html>

@@ -876,3 +876,9 @@ $("themeToggle").addEventListener("click", () => {
 
 $("guideBtn").addEventListener("click", () => $("guideDialog").showModal());
 $("guideCloseBtn").addEventListener("click", () => $("guideDialog").close());
+$("guideDialog").addEventListener("click", (event) => {
+  const r = $("guideDialog").getBoundingClientRect();
+  const inside = event.clientX >= r.left && event.clientX <= r.right &&
+                 event.clientY >= r.top && event.clientY <= r.bottom;
+  if (!inside) $("guideDialog").close();
+});
