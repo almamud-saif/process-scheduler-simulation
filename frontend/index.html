@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Scheduler Simulation</title>
+  <meta name="description" content="Interactive CPU scheduling simulator: FCFS, SJF, SRTF, Priority, Round Robin and Multilevel Queue with an animated Gantt chart.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234f46e5'/%3E%3Crect x='16' y='38' width='26' height='24' rx='5' fill='%23fff'/%3E%3Crect x='46' y='38' width='16' height='24' rx='5' fill='%23a5b4fc'/%3E%3Crect x='66' y='38' width='18' height='24' rx='5' fill='%2367e8f9'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <h1>Process Scheduler Simulation</h1>
+        <p>Interactive CPU scheduling &middot; originally a C console project (2024)</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="backendStatus" class="status-pill"><span class="dot"></span>Checking backend&hellip;</span>
+      <button id="themeToggle" class="btn btn-ghost" type="button">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ Left: setup ============ -->
+    <section class="panel setup">
+      <div class="quick-start">
+        <div>
+          <strong>Quick start</strong>
+          <span>One click is enough. Everything updates by itself.</span>
+        </div>
+        <div class="quick-actions">
+          <button id="quickExampleBtn" class="btn btn-primary" type="button">&#9654; Try an example</button>
+          <button id="quickCompareBtn" class="btn" type="button">Compare all</button>
+          <button id="quickRandomBtn" class="btn" type="button">Random example</button>
+        </div>
+      </div>
+
+      <div class="panel-head">
+        <h2>1. Processes</h2>
+        <div class="head-actions">
+          <select id="presetSelect" aria-label="Load a preset example">
+            <option value="">Load preset&hellip;</option>
+            <option value="classic">Classic mix</option>
+            <option value="convoy">Convoy effect (FCFS)</option>
+            <option value="rr">Round Robin textbook</option>
+            <option value="priority">Priority example</option>
+            <option value="mlq">Multilevel queues</option>
+          </select>
+          <button id="randomBtn" class="btn btn-small" type="button">Random</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="process-table">
+          <thead>
+            <tr>
+              <th></th><th>Name</th><th>Arrival</th><th>Burst</th>
+              <th title="Lower number = higher priority">Priority</th>
+              <th title="Only used by Multilevel Queue">Queue</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="processRows"></tbody>
+        </table>
+      </div>
+      <p class="hint">Lower <strong>priority</strong> number runs first. <strong>Queue</strong> is only used by Multilevel Queue (Q0 system, Q1 interactive, Q2 batch). Drag <strong>&#9776;</strong> to reorder, click a colour to change it. Changes run automatically.</p>
+      <p id="validationBox" class="validation-box" hidden></p>
+      <div class="row-actions">
+        <button id="addBtn" class="btn" type="button">+ Add process</button>
+        <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
+        <label class="btn btn-ghost file-label">Import JSON<input id="importFile" type="file" accept="application/json" hidden></label>
+      </div>
+
+      <h2 class="section-title">2. Algorithm</h2>
+      <div id="algorithmGrid" class="algorithm-grid"></div>
+
+      <div id="quantumRow" class="quantum-row" hidden>
+        <label for="quantumInput">Time quantum</label>
+        <input id="quantumRange" type="range" min="1" max="12" step="1" value="2" aria-label="Time quantum slider">
+        <input id="quantumInput" type="number" min="1" max="1000" step="1" value="2">
+        <span class="hint">Drag to see Round Robin change instantly.</span>
+      </div>
+
+      <div class="run-actions">
+        <button id="runBtn" class="btn btn-primary btn-big" type="button">Run simulation</button>
+        <button id="compareBtn" class="btn btn-big" type="button">Compare all</button>
+      </div>
+      <p id="errorBox" class="error-box" hidden></p>
+    </section>
+
+    <!-- ============ Right: results ============ -->
+    <section class="results">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 id="resultTitle">Gantt chart</h2>
+          <div class="head-actions">
+            <button id="exportCsvBtn" class="btn btn-small" type="button">Export CSV</button>
+            <button id="exportJsonBtn" class="btn btn-small" type="button">Export JSON</button>
+            <button id="copyBtn" class="btn btn-small" type="button">Copy summary</button>
+            <button id="pngBtn" class="btn btn-small" type="button">Gantt PNG</button>
+            <button id="shareBtn" class="btn btn-small" type="button">Copy share link</button>
+            <button id="fullscreenBtn" class="btn btn-small" type="button">Fullscreen</button>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <p><strong>Press &ldquo;Run simulation&rdquo;</strong> and the CPU timeline will appear here.</p>
+          <p class="hint">Then press Play to watch the processes run one time unit at a time.</p>
+        </div>
+
+        <div id="resultBody" hidden>
+          <div class="playback">
+            <button id="playBtn" class="btn btn-primary" type="button">&#9654; Play</button>
+            <button id="stepBtn" class="btn" type="button">Step +1</button>
+            <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+            <label class="speed-label">Speed
+              <select id="speedSelect">
+                <option value="0.35">Very slow</option>
+                <option value="0.7">Slow</option>
+                <option value="1.4" selected>Normal</option>
+                <option value="3">Fast</option>
+                <option value="6">Very fast</option>
+              </select>
+            </label>
+            <span id="clock" class="clock">t = 0</span>
+          </div>
+          <input id="timeSlider" class="time-slider" type="range" min="0" max="0" step="0.01" value="0" aria-label="Simulation time">
+
+          <div class="cpu-stage">
+            <div class="cpu-box">
+              <span class="cpu-label">CPU</span>
+              <strong id="cpuNow">Idle</strong>
+              <div class="cpu-progress"><div id="cpuProgressFill"></div></div>
+              <small id="cpuDetail">Press Play to watch the CPU work.</small>
+            </div>
+            <div class="next-box">
+              <span class="cpu-label">Next on CPU</span>
+              <strong id="nextNow">—</strong>
+              <small id="nextDetail">The next process will appear here.</small>
+            </div>
+          </div>
+
+          <div id="gantt" class="gantt" aria-label="Gantt chart"></div>
+          <div id="ganttScale" class="gantt-scale"></div>
+
+          <div class="queues">
+            <div class="queue-box running"><h3>Running</h3><div id="runningNow" class="chips"></div></div>
+            <div class="queue-box"><h3>Ready queue</h3><div id="readyNow" class="chips"></div></div>
+            <div class="queue-box"><h3>Finished</h3><div id="doneNow" class="chips"></div></div>
+            <div class="queue-box"><h3>Not arrived</h3><div id="waitingArrival" class="chips"></div></div>
+          </div>
+
+          <div class="events-box">
+            <h3>What is happening?</h3>
+            <ul id="eventList" class="event-list"></ul>
+          </div>
+
+          <div id="statCards" class="stat-cards"></div>
+          <div class="explanation-wrap">
+            <p id="explanation" class="explanation"></p>
+            <button id="banglaBtn" class="btn btn-small" type="button">বাংলায় বুঝাও</button>
+          </div>
+          <p class="hint shortcuts">Shortcuts: <strong>Space</strong> play/pause &middot; <strong>&larr; &rarr;</strong> move time &middot; <strong>Ctrl+Z</strong> undo process change &middot; click the Gantt chart to jump to that moment.</p>
+
+          <div class="table-wrap">
+            <table class="result-table">
+              <thead>
+                <tr>
+                  <th>Process</th><th>Arrival</th><th>Burst</th><th>Priority</th>
+                  <th>First start</th><th>Completion</th><th>Turnaround</th>
+                  <th>Waiting</th><th>Response</th>
+                </tr>
+              </thead>
+              <tbody id="resultRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="comparePanel" hidden>
+        <div class="panel-head">
+          <h2>Algorithm comparison</h2>
+          <span class="hint">Same processes, every algorithm. Click a row to run it.</span>
+        </div>
+        <div id="compareBody"></div>
+      </div>
+
+      <div class="panel learn">
+        <h2>How to read the numbers</h2>
+        <ul>
+          <li><strong>Turnaround time</strong> = completion &minus; arrival. How long the process lived in the system.</li>
+          <li><strong>Waiting time</strong> = turnaround &minus; burst. Time spent ready but not running.</li>
+          <li><strong>Response time</strong> = first start &minus; arrival. How quickly the CPU first noticed it.</li>
+          <li><strong>CPU utilization</strong> drops when the CPU sits idle waiting for the next arrival.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Process Scheduler Simulation &middot; FCFS, SJF, SRTF, Priority, Round Robin, Multilevel Queue &middot; backend in Python, original project in C
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
