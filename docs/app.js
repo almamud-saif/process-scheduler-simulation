@@ -873,3 +873,6 @@ $("themeToggle").addEventListener("click", () => {
   pill.innerHTML = '<span class="dot"></span>Runs in your browser';
   // Wait for the user to press Run simulation.
 })();
+
+$("guideBtn").addEventListener("click", () => $("guideDialog").showModal());
+$("guideCloseBtn").addEventListener("click", () => $("guideDialog").close());
