@@ -192,17 +192,12 @@ function renderAlgorithms() {
   $("quantumRow").hidden = state.algorithm !== "rr";
 }
 
-/* ---------------- backend calls ---------------- */
+/* ---------------- engine calls (in-browser) ---------------- */
 
 async function api(path, payload) {
-  const response = await fetch(path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "Backend request failed.");
-  return data;
+  // Runs fully in the browser via engine.js (JavaScript port of the
+  // Python backend), so the GitHub Pages version needs no server.
+  return SchedulerEngine.handleApi(path, payload);
 }
 
 function payload() {
@@ -220,7 +215,7 @@ async function runSimulation(autoplay = true, keepTime = false) {
   try {
     state.result = await api("/api/simulate", payload());
   } catch (err) {
-    showError(err.message + " (Is the backend running? Start it with START-SCHEDULER.bat.)");
+    showError(err.message);
     return;
   }
   stopPlayback();
@@ -234,7 +229,7 @@ async function runCompare() {
   try {
     state.compare = await api("/api/compare", payload());
   } catch (err) {
-    showError(err.message + " (Is the backend running? Start it with START-SCHEDULER.bat.)");
+    showError(err.message);
     return;
   }
   renderCompare();
@@ -876,18 +871,9 @@ $("themeToggle").addEventListener("click", () => {
   $("quantumRange").value = Math.min(12, Math.max(1, Number($("quantumInput").value || 2)));
   renderAlgorithms();
 
-  fetch("/api/health")
-    .then((r) => r.json())
-    .then(() => {
-      const pill = $("backendStatus");
-      pill.classList.add("ok");
-      pill.innerHTML = '<span class="dot"></span>Backend connected';
-      runSimulation(false).then(() => { state.time = state.result ? state.result.makespan : 0; updateClock(); });
-    })
-    .catch(() => {
-      const pill = $("backendStatus");
-      pill.classList.add("down");
-      pill.innerHTML = '<span class="dot"></span>Backend not reachable';
-      showError("Backend is not reachable. Start the app with START-SCHEDULER.bat, then refresh.");
-    });
+  // No backend needed: the engine runs in the browser.
+  const pill = $("backendStatus");
+  pill.classList.add("ok");
+  pill.innerHTML = '<span class="dot"></span>Runs in your browser';
+  runSimulation(false).then(() => { state.time = state.result ? state.result.makespan : 0; updateClock(); });
 })();
