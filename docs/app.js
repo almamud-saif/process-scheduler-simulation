@@ -133,11 +133,9 @@ function validateProcessesUI() {
 }
 
 function scheduleAutoRun() {
-  if (!state.result) return;
-  clearTimeout(state.autoTimer);
-  state.autoTimer = setTimeout(() => {
-    if (validateProcessesUI()) runSimulation(false, true);
-  }, 450);
+  // Manual start only: changing values never runs the simulation.
+  // The user presses Run simulation when ready.
+  validateProcessesUI();
 }
 
 function pushUndo() {
@@ -694,7 +692,7 @@ $("presetSelect").addEventListener("change", (event) => {
     if (event.target.value === "mlq") state.algorithm = "mlq";
     if (event.target.value === "priority") state.algorithm = "priority_np";
     renderAlgorithms();
-    runSimulation(true);
+    toast("Example loaded. Press Run simulation to start.");
   }
   event.target.value = "";
 });
@@ -705,7 +703,6 @@ $("algorithmGrid").addEventListener("click", (event) => {
   state.algorithm = card.dataset.algo;
   renderAlgorithms();
   saveScenario();
-  runSimulation(true);
 });
 $("quantumInput").addEventListener("input", () => {
   $("quantumRange").value = Math.min(12, Math.max(1, Number($("quantumInput").value || 1)));
@@ -732,7 +729,7 @@ $("quickCompareBtn").addEventListener("click", async () => {
 });
 $("quickRandomBtn").addEventListener("click", () => {
   $("randomBtn").click();
-  setTimeout(() => runSimulation(true), 60);
+  toast("Random processes ready. Press Run simulation to start.");
 });
 $("runBtn").addEventListener("click", () => runSimulation(true));
 $("compareBtn").addEventListener("click", runCompare);
@@ -741,7 +738,7 @@ $("compareBody").addEventListener("click", (event) => {
   if (!row) return;
   state.algorithm = row.dataset.algo;
   renderAlgorithms();
-  runSimulation(true);
+  toast("Algorithm selected. Press Run simulation to start.");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
@@ -839,8 +836,7 @@ $("importFile").addEventListener("change", async (event) => {
       renderAlgorithms();
     }
     if (data.quantum) $("quantumInput").value = data.quantum;
-    toast("Scenario imported.");
-    runSimulation(true);
+    toast("Scenario imported. Press Run simulation to start.");
   } catch (err) {
     showError(`Could not import that file: ${err.message}`);
   }
@@ -875,5 +871,5 @@ $("themeToggle").addEventListener("click", () => {
   const pill = $("backendStatus");
   pill.classList.add("ok");
   pill.innerHTML = '<span class="dot"></span>Runs in your browser';
-  runSimulation(false).then(() => { state.time = state.result ? state.result.makespan : 0; updateClock(); });
+  // Wait for the user to press Run simulation.
 })();
