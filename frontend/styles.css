@@ -133,7 +133,7 @@ tbody tr { border-top: 1px solid var(--border); }
 
 /* ---------- algorithm picker ---------- */
 .algorithm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-@media (max-width: 520px) { .algorithm-grid { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .algorithm-grid { grid-template-columns: 1fr 1fr; } .algo-card { padding: 9px 10px; } }
 .algo-card {
   text-align: left; border: 1.5px solid var(--border); background: var(--surface-2);
   border-radius: 13px; padding: 11px 13px; cursor: pointer;
@@ -301,3 +301,5 @@ tr.drag-over { box-shadow: inset 0 2px 0 var(--accent); }
 .process-table select { width: 50px; }
 .process-table th, .process-table td { padding: 7px 2px; }
 .process-table .icon-btn { padding: 3px 4px; font-size: 14px; }
+
+@media (max-width: 520px) { .process-table input[type="number"] { width: 42px; } .process-table input[type="text"] { width: 44px; } .process-table select { width: 44px; } .panel { padding: 14px; } }

@@ -38,8 +38,19 @@
         </div>
       </div>
 
+      <h2 class="section-title">1. Algorithm</h2>
+      <div id="algorithmGrid" class="algorithm-grid"></div>
+
+      <div id="quantumRow" class="quantum-row" hidden>
+        <label for="quantumInput">Time quantum</label>
+        <input id="quantumRange" type="range" min="1" max="12" step="1" value="2" aria-label="Time quantum slider">
+        <input id="quantumInput" type="number" min="1" max="1000" step="1" value="2">
+        <span class="hint">Drag to see Round Robin change instantly.</span>
+      </div>
+
+
       <div class="panel-head">
-        <h2>1. Processes</h2>
+        <h2>2. Processes</h2>
         <div class="head-actions">
           <select id="presetSelect" aria-label="Load a preset example">
             <option value="">Load preset&hellip;</option>
@@ -71,16 +82,6 @@
         <button id="addBtn" class="btn" type="button">+ Add process</button>
         <button id="clearBtn" class="btn btn-ghost" type="button">Clear</button>
         <label class="btn btn-ghost file-label">Import JSON<input id="importFile" type="file" accept="application/json" hidden></label>
-      </div>
-
-      <h2 class="section-title">2. Algorithm</h2>
-      <div id="algorithmGrid" class="algorithm-grid"></div>
-
-      <div id="quantumRow" class="quantum-row" hidden>
-        <label for="quantumInput">Time quantum</label>
-        <input id="quantumRange" type="range" min="1" max="12" step="1" value="2" aria-label="Time quantum slider">
-        <input id="quantumInput" type="number" min="1" max="1000" step="1" value="2">
-        <span class="hint">Drag to see Round Robin change instantly.</span>
       </div>
 
       <div class="run-actions">
