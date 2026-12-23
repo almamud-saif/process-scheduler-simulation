@@ -310,3 +310,7 @@ tr.drag-over { box-shadow: inset 0 2px 0 var(--accent); }
 .guide-steps { line-height: 1.75; padding-left: 22px; }
 .guide-steps li { margin-bottom: 8px; }
 .guide-shot { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; }
+
+.results { display: grid; gap: 18px; align-content: start; }
+.algorithm-panel .section-title { margin-top: 0; }
+@media (min-width: 1081px) { .algorithm-grid { grid-template-columns: repeat(3, 1fr); } }

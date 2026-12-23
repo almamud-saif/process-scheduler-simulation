@@ -74,6 +74,11 @@
         <label class="btn btn-ghost file-label">Import JSON<input id="importFile" type="file" accept="application/json" hidden></label>
       </div>
 
+    </section>
+
+    <!-- ============ Right: results ============ -->
+    <section class="results">
+      <div class="panel algorithm-panel">
       <h2 class="section-title">2. Algorithm</h2>
       <div id="algorithmGrid" class="algorithm-grid"></div>
 
@@ -91,10 +96,8 @@
         <button id="compareBtn" class="btn btn-big" type="button">Compare all</button>
       </div>
       <p id="errorBox" class="error-box" hidden></p>
-    </section>
+      </div>
 
-    <!-- ============ Right: results ============ -->
-    <section class="results">
       <div class="panel">
         <div class="panel-head">
           <h2 id="resultTitle">Gantt chart</h2>
@@ -218,7 +221,7 @@
     <p class="hint">Follow these 5 easy steps. Nothing runs until you press the Run button.</p>
     <ol class="guide-steps">
       <li><strong>Give the values.</strong> In <strong>1. Processes</strong>, write each process name, arrival time and burst time. Priority is only for Priority scheduling, queue only for Multilevel Queue. Use <strong>+ Add process</strong> for more rows, or pick a ready example from <strong>Load preset</strong>.</li>
-      <li><strong>Choose an algorithm.</strong> In <strong>2. Algorithm</strong>, tap one card: FCFS, SJF, SRTF, Priority, Round Robin or Multilevel Queue. For Round Robin, also set the time quantum.</li>
+      <li><strong>Choose an algorithm.</strong> On the right in <strong>2. Algorithm</strong>, tap one card. Tapping only selects it, it does not start anything: FCFS, SJF, SRTF, Priority, Round Robin or Multilevel Queue. For Round Robin, also set the time quantum.</li>
       <li><strong>Press Run simulation.</strong> The Gantt chart appears on the right. Nothing starts before this button.</li>
       <li><strong>Watch it run.</strong> Press <strong>Play</strong> to see the CPU work step by step, or <strong>Step +1</strong> to move one time unit at a time.</li>
       <li><strong>Read the result.</strong> Below the chart you get waiting time, turnaround time and averages for every process. Press <strong>Compare all</strong> to see which algorithm is best for your values.</li>
@@ -226,7 +229,7 @@
     <h3>বাংলায় সহজ করে</h3>
     <ol class="guide-steps">
       <li><strong>আগে মান দাও।</strong> 1. Processes-এ প্রতিটা process-এর নাম, arrival time আর burst time লেখো।</li>
-      <li><strong>তারপর algorithm বেছে নাও।</strong> 2. Algorithm থেকে একটা card-এ tap করো। Round Robin হলে time quantum-ও দাও।</li>
+      <li><strong>তারপর algorithm বেছে নাও।</strong> ডানপাশে 2. Algorithm থেকে একটা card-এ tap করো। Tap করলে শুধু select হবে, start হবে না। Round Robin হলে time quantum-ও দাও।</li>
       <li><strong>Run simulation চাপ দাও।</strong> এই button না চাপলে কিছুই শুরু হবে না।</li>
       <li><strong>Play চেপে দেখো</strong> CPU কীভাবে একটা একটা করে process চালায়।</li>
       <li><strong>নিচে ফলাফল পড়ো</strong> — waiting time, turnaround time আর average। Compare all চাপলে সব algorithm-এর তুলনা দেখবে।</li>
