@@ -1,7 +1,7 @@
 # Process Scheduler Simulation
 
 **Live demo:** https://almamud-saif.github.io/process-scheduler-simulation/  
-The live version runs fully in your browser (the scheduling/lab engine is ported to JavaScript in `frontend/engine.js`), so there is nothing to install and no server to wait for. The Python backend stays in this repo for local use.
+The live version runs fully in your browser (the scheduling engine is ported to JavaScript in `frontend/engine.js`), so there is nothing to install and no server to wait for. The Python backend stays in this repo for local use.
 
 
 An interactive CPU scheduling simulator. It started in 2024 as a C console
